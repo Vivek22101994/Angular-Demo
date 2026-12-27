@@ -22,6 +22,7 @@ export class Adduser {
   phone = '';
   loading = signal(false);
   error = signal('');
+  
 
   constructor(private http: HttpClient) {
       console.log("First Step Constructor Called.");
