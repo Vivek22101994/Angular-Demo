@@ -1,86 +1,241 @@
 @import 'ag-grid-community/styles/ag-grid.css';
-@import 'ag-grid-community/styles/ag-theme-alpine.css';
+@import 'ag-grid-community/styles/ag-theme-quartz.css';
+
+:host {
+  display: block;
+  color: #172033;
+}
+
+.grid-page {
+  width: min(100%, 1480px);
+  min-height: calc(100vh - 120px);
+  margin: 0 auto;
+  padding: 44px clamp(20px, 4vw, 56px) 56px;
+}
+
+.page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #5b5bd6;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.page-heading h1 {
+  margin: 0;
+  color: #182238;
+  font-size: clamp(1.8rem, 3vw, 2.45rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+
+.page-description {
+  margin: 9px 0 0;
+  color: #69758b;
+  font-size: 0.96rem;
+}
+
+.record-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding: 9px 13px;
+  border: 1px solid #e4e7f0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  color: #47536a;
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+
+.record-count::before {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6366f1;
+  content: '';
+}
+
+.grid-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid #e6e9f1;
+  border-bottom: 0;
+  border-radius: 16px 16px 0 0;
+  background: #fff;
+}
+
+.toolbar-label {
+  color: #354158;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.search-field {
+  position: relative;
+  width: min(100%, 340px);
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  left: 13px;
+  width: 17px;
+  height: 17px;
+  color: #8a94a8;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
 .search-box {
-  width: 300px;
-  padding: 8px 12px;
-  margin-bottom: 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font-size: 14px;
+  width: 100%;
+  height: 42px;
+  padding: 0 14px 0 40px;
+  border: 1px solid #e2e6ef;
+  border-radius: 10px;
   outline: none;
+  background: #f9fafc;
+  color: #202b40;
+  font: inherit;
+  font-size: 0.875rem;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
 }
+
+.search-box::placeholder {
+  color: #929bad;
+}
+
 .search-box:focus {
-  border-color: #6366f1;
+  border-color: #7778ed;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.13);
 }
+
+.grid-card {
+  overflow: hidden;
+  border: 1px solid #e6e9f1;
+  border-radius: 0 0 16px 16px;
+  background: #fff;
+  box-shadow: 0 16px 40px rgba(34, 45, 75, 0.08);
+}
+
+.users-grid {
+  width: 100%;
+  height: 560px;
+  --ag-font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ag-font-size: 13px;
+  --ag-background-color: #fff;
+  --ag-foreground-color: #344057;
+  --ag-border-color: #edf0f5;
+  --ag-header-background-color: #f8f9fc;
+  --ag-header-foreground-color: #69758b;
+  --ag-header-column-separator-color: #e7eaf1;
+  --ag-row-hover-color: #f7f8ff;
+  --ag-selected-row-background-color: #f0f1ff;
+  --ag-wrapper-border-radius: 0;
+  --ag-grid-size: 6px;
+}
+
+::ng-deep .users-grid .ag-header-cell-text {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+::ng-deep .users-grid .ag-cell {
+  display: flex;
+  align-items: center;
+}
+
+::ng-deep .users-grid .ag-paging-panel {
+  min-height: 52px;
+  border-top: 1px solid #edf0f5;
+  color: #69758b;
+}
+
+::ng-deep .edit-btn,
 ::ng-deep .delete-btn {
   display: inline-flex;
+  min-height: 30px;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  height: 30px;
-  padding: 0 12px;
-  margin: 0;
-  font-size: 13px;
-  font-weight: 500;
-  font-family: inherit;
-  line-height: 1;
-  color: #dc2626;
-  background: #fef2f2;
-  border: 1px solid #fecaca;
-  border-radius: 6px;
+  padding: 0 11px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
-::ng-deep .delete-btn:hover {
-  color: #fff;
-  background: #dc2626;
-  border-color: #dc2626;
-}
-::ng-deep .no-focus-border.ag-cell-focus,
-::ng-deep .no-focus-border.ag-cell:focus {
-  border: none !important;
-  outline: none !important;
-}
+
 ::ng-deep .edit-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  height: 30px;
-  padding: 0 14px;
-  margin: 0;
-  font-size: 13px;
-  font-weight: 500;
-  font-family: inherit;
-  line-height: 1;
-  color: #4f46e5;
-  background: #eef2ff;
-  border: 1px solid #c7d2fe;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background-color 0.15s, color 0.15s,
-              border-color 0.15s, box-shadow 0.15s, transform 0.05s;
+  border-color: #dedfff;
+  background: #f2f2ff;
+  color: #5052c8;
 }
 
 ::ng-deep .edit-btn:hover {
-  background: #4f46e5;
+  border-color: #6264dc;
+  background: #6264dc;
   color: #fff;
-  border-color: #4f46e5;
-  box-shadow: 0 2px 6px rgba(79, 70, 229, 0.3);
 }
 
-::ng-deep .edit-btn:active {
-  transform: translateY(1px);
-  box-shadow: none;
+::ng-deep .delete-btn {
+  border-color: #f3d9dc;
+  background: #fff7f7;
+  color: #bd3f4a;
 }
 
-::ng-deep .edit-btn:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.35);
+::ng-deep .delete-btn:hover {
+  border-color: #c94b55;
+  background: #c94b55;
+  color: #fff;
 }
 
-::ng-deep .edit-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  box-shadow: none;
+::ng-deep .edit-btn:focus-visible,
+::ng-deep .delete-btn:focus-visible {
+  outline: 3px solid rgba(99, 102, 241, 0.28);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .grid-page {
+    padding: 32px 16px 40px;
+  }
+
+  .page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .grid-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 15px;
+  }
+
+  .search-field {
+    width: 100%;
+  }
+
+  .users-grid {
+    height: 520px;
+  }
 }

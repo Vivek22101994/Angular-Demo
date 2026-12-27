@@ -1,26 +1,47 @@
 <app-header></app-header>
-<br>
-<div class="container">
-  <h2>AG Grid Angular Demo </h2>
-  <br>
-  <input
-    type="text"
-    class="search-box"
-    placeholder="Search all columns..."
-    (input)="onSearch($event)"
-  />
-  <ag-grid-angular
-    style="width: 100%; height: 500px;"
-    [rowData]="rowData()"
-    [columnDefs]="colDefs"
-    [defaultColDef]="defaultColDef"
-    [quickFilterText]="searchText()"
-    [pagination]="true"
-    [paginationPageSize]="10"
-    [paginationPageSizeSelector]="[10, 20,50]"
-    (gridReady)="onGridReady($event)"
-    [singleClickEdit]="true"
-    (cellValueChanged)="onCellValueChanged($event)"
-  />
-</div>
+<main class="grid-page">
+  <section class="page-heading" aria-labelledby="directory-title">
+    <div>
+      <p class="eyebrow">Data management</p>
+      <h1 id="directory-title">Team directory</h1>
+      <p class="page-description">Browse and manage your people in one place.</p>
+    </div>
+    <span class="record-count">{{ rowData().length }} records loaded</span>
+  </section>
+
+  <section aria-label="Team directory records">
+    <div class="grid-toolbar">
+      <span class="toolbar-label">All people</span>
+      <label class="search-field">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"></circle>
+          <path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+        <input
+          type="search"
+          class="search-box"
+          aria-label="Search all people"
+          placeholder="Search people..."
+          (input)="onSearch($event)"
+        />
+      </label>
+    </div>
+
+    <div class="grid-card">
+      <ag-grid-angular
+        class="ag-theme-quartz users-grid"
+        [rowData]="rowData()"
+        [columnDefs]="colDefs"
+        [defaultColDef]="defaultColDef"
+        [quickFilterText]="searchText()"
+        [pagination]="true"
+        [paginationPageSize]="10"
+        [paginationPageSizeSelector]="[10, 20, 50]"
+        (gridReady)="onGridReady($event)"
+        [singleClickEdit]="true"
+        (cellValueChanged)="onCellValueChanged($event)"
+      />
+    </div>
+  </section>
+</main>
 <app-footer></app-footer>
