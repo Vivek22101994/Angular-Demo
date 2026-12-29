@@ -1,0 +1,33 @@
+<app-header></app-header>
+
+<main class="posts-page">
+  <header class="posts-header">
+    <p class="eyebrow">JSONPlaceholder API</p>
+    <h1>Posts</h1>
+    <p class="intro">Posts loaded from the JSONPlaceholder demo API.</p>
+  </header>
+
+  @if (loading()) {
+    <p class="status" role="status">Loading posts...</p>
+  } @else if (error()) {
+    <section class="error-panel" role="alert">
+      <p>{{ error() }}</p>
+      <button type="button" (click)="loadPosts()">Try again</button>
+    </section>
+  } @else {
+    <section class="post-grid" aria-label="Posts">
+      @for (post of posts(); track post.id) {
+        <article class="post-card">
+          <div class="post-meta">
+            <span>Post {{ post.id }}</span>
+            <span>User {{ post.userId }}</span>
+          </div>
+          <h2>{{ post.title }}</h2>
+          <p>{{ post.body }}</p>
+        </article>
+      }
+    </section>
+  }
+</main>
+
+<app-footer></app-footer>
